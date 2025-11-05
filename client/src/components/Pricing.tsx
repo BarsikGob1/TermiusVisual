@@ -3,14 +3,24 @@ import PricingCard from "./PricingCard";
 
 const plans = [
   {
+    title: "До 3 устройств",
+    description: "Идеально для одного пользователя",
+    tiers: [
+      { duration: "1 месяц", price: "100₽" },
+      { duration: "3 месяца", price: "250₽" },
+      { duration: "12 месяцев", price: "900₽" },
+    ],
+    highlighted: false,
+  },
+  {
     title: "До 5 устройств",
-    description: "Идеально для личного использования",
+    description: "Для личного использования",
     tiers: [
       { duration: "1 месяц", price: "130₽" },
       { duration: "3 месяца", price: "300₽" },
       { duration: "12 месяцев", price: "1000₽" },
     ],
-    highlighted: false,
+    highlighted: true,
   },
   {
     title: "До 10 устройств",
@@ -20,7 +30,7 @@ const plans = [
       { duration: "3 месяца", price: "400₽" },
       { duration: "12 месяцев", price: "1200₽" },
     ],
-    highlighted: true,
+    highlighted: false,
   },
 ];
 
@@ -41,7 +51,7 @@ export default function Pricing() {
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {plans.map((plan, index) => (
             <PricingCard
               key={plan.title}

@@ -36,17 +36,18 @@ export default function Hero() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
+                variant="neon"
                 size="lg"
-                className="bg-gradient-cyan hover:opacity-90 transition-opacity shadow-lg hover:shadow-primary/50"
+                className="font-semibold"
                 onClick={openTelegramBot}
                 data-testid="button-choose-plan"
               >
                 Выбрать тариф
               </Button>
               <Button
+                variant="neon"
                 size="lg"
-                variant="outline"
-                className="border-primary/50 hover:bg-primary/10 backdrop-blur-sm"
+                className="font-semibold"
                 onClick={scrollToContacts}
                 data-testid="button-support"
               >

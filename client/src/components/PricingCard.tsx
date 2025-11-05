@@ -56,7 +56,9 @@ export default function PricingCard({ title, description, tiers, highlighted = f
             ))}
           </div>
           <Button
-            className="w-full bg-gradient-cyan hover:opacity-90 transition-opacity"
+            variant="neon"
+            size="lg"
+            className="w-full font-semibold"
             onClick={openTelegramBot}
             data-testid={`button-choose-${title.toLowerCase()}`}
           >

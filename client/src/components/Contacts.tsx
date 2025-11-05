@@ -58,7 +58,9 @@ export default function Contacts() {
                     {contact.title}
                   </h3>
                   <Button
-                    className="bg-gradient-cyan hover:opacity-90 transition-opacity"
+                    variant="neon"
+                    size="lg"
+                    className="font-semibold"
                     onClick={() => openLink(contact.url)}
                     data-testid={`button-${contact.testId}`}
                   >
