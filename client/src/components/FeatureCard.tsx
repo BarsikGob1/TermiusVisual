@@ -18,16 +18,16 @@ export default function FeatureCard({ icon: Icon, title, description, delay = 0 
       transition={{ duration: 0.6, delay }}
     >
       <Card className="bg-card/40 backdrop-blur-md border-border/50 hover-elevate transition-all duration-300 h-full">
-        <CardContent className="p-6 text-center space-y-4">
+        <CardContent className="p-5 sm:p-6 md:p-7 text-center space-y-3 sm:space-y-4">
           <div className="flex justify-center">
-            <div className="p-4 rounded-lg bg-primary/10">
-              <Icon className="w-10 h-10 text-primary" />
+            <div className="p-3 sm:p-4 rounded-lg bg-primary/10">
+              <Icon className="w-8 h-8 sm:w-10 sm:h-10 text-primary" />
             </div>
           </div>
-          <h3 className="text-xl font-bold" data-testid={`text-feature-title-${title.toLowerCase()}`}>
+          <h3 className="text-lg sm:text-xl font-bold" data-testid={`text-feature-title-${title.toLowerCase()}`}>
             {title}
           </h3>
-          <p className="text-muted-foreground" data-testid={`text-feature-desc-${title.toLowerCase()}`}>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed" data-testid={`text-feature-desc-${title.toLowerCase()}`}>
             {description}
           </p>
         </CardContent>

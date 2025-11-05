@@ -36,22 +36,22 @@ const plans = [
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="py-24 relative bg-card/20">
-      <div className="container mx-auto px-6">
+    <section id="pricing" className="py-16 sm:py-20 md:py-24 lg:py-28 relative bg-card/20">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4">
             <span className="bg-gradient-cyan bg-clip-text text-transparent">
               Наши тарифы
             </span>
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:gap-8 max-w-7xl mx-auto">
           {plans.map((plan, index) => (
             <PricingCard
               key={plan.title}
