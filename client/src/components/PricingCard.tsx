@@ -1,0 +1,69 @@
+import { motion } from "framer-motion";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
+
+interface PricingTier {
+  duration: string;
+  price: string;
+}
+
+interface PricingCardProps {
+  title: string;
+  description: string;
+  tiers: PricingTier[];
+  highlighted?: boolean;
+  delay?: number;
+}
+
+export default function PricingCard({ title, description, tiers, highlighted = false, delay = 0 }: PricingCardProps) {
+  const openTelegramBot = () => {
+    window.open("https://t.me/armt_robot", "_blank");
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay }}
+    >
+      <Card
+        className={`bg-card/40 backdrop-blur-md border-border/50 hover-elevate transition-all duration-300 h-full ${
+          highlighted ? "border-primary/50 shadow-lg shadow-primary/20" : ""
+        }`}
+      >
+        <CardHeader className="space-y-2">
+          <CardTitle className="text-2xl" data-testid={`text-plan-${title.toLowerCase()}`}>
+            {title}
+          </CardTitle>
+          <p className="text-muted-foreground" data-testid={`text-plan-desc-${title.toLowerCase()}`}>
+            {description}
+          </p>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="space-y-3">
+            {tiers.map((tier) => (
+              <div key={tier.duration} className="flex items-center justify-between py-2">
+                <div className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-primary" />
+                  <span data-testid={`text-tier-${tier.duration}`}>{tier.duration}</span>
+                </div>
+                <span className="font-bold text-lg" data-testid={`text-price-${tier.duration}`}>
+                  {tier.price}
+                </span>
+              </div>
+            ))}
+          </div>
+          <Button
+            className="w-full bg-gradient-cyan hover:opacity-90 transition-opacity"
+            onClick={openTelegramBot}
+            data-testid={`button-choose-${title.toLowerCase()}`}
+          >
+            Выбрать
+          </Button>
+        </CardContent>
+      </Card>
+    </motion.div>
+  );
+}
